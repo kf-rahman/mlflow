@@ -10,6 +10,7 @@ from mem0.exceptions import MemoryNotFoundError
 import mlflow
 import mlflow.mem0
 from mlflow.entities import SpanStatusCode, SpanType
+from mlflow.version import IS_TRACING_SDK_ONLY
 
 from tests.tracing.helper import get_traces
 
@@ -322,6 +323,7 @@ def test_redaction_with_span_processor(memory):
     assert "espresso" not in json.dumps(span.to_dict())
 
 
+@pytest.mark.skipif(IS_TRACING_SDK_ONLY, reason="mlflow.autolog requires the full MLflow package")
 def test_global_autolog_enables_mem0_tracing(memory):
     mlflow.autolog()
 
